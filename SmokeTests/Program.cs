@@ -52,6 +52,8 @@ internal static class Program
         Pump();
         try
         {
+            Assert(window.Icon != null, "Window icon loads");
+            Assert(Descendants<Image>(window).Any(image => image.Name == "BrandLogo" && image.Source != null && image.IsVisible), "Brand logo loads and is visible");
             var vm = (MainViewModel)window.DataContext;
             Assert(vm.Slots.Count == 8, "Eight slots should be shown");
             var cpu = vm.Slots.First(s => s.Category == HardwareCategory.CPU);

@@ -1,5 +1,7 @@
 # PC Builder & Hardware Compatibility Checker
 
+For a presentation walkthrough and viva talking points, see [PRESENTATION.md](PRESENTATION.md). For the test matrix and remaining limitations, see [TEST_REPORT.md](TEST_REPORT.md).
+
 ## 1. The project in plain language
 
 This is an offline Windows desktop workbench for planning a PC in Pakistani rupees. Choose a CPU, motherboard, graphics card, memory, storage, power supply, case and CPU cooler. The selected-parts summary above the table keeps every selected component visible, even when the table is scrolled. The status banner and diagnostics update as you work. A blank slot is not treated as a failure, so a green banner on a partial build does not mean the build is complete. The power estimate includes CPU and GPU plus 60 W for the rest of the system, and recommends 30% extra capacity.
@@ -13,7 +15,7 @@ Checks cover socket, RAM generation and limits, RAM speed, motherboard and GPU f
 ## 2. Technical guide and implementation
 
 - **Requirements:** Windows with .NET 8 SDK (or .NET 8 desktop runtime for a published application). WPF runs on Windows only.
-- **Download and run:** The successful Windows GitHub Actions run includes a `PCBuilder-Windows-x64` artifact. Download it, extract the ZIP, and run `PCBuilder.Desktop.exe` on 64-bit Windows. Keep the included `Data` folder alongside the executable. This self-contained package does not require installing .NET; it is unsigned and Windows may show a SmartScreen warning. GitHub Actions artifacts expire, so retain your own backup.
+- **Download and run:** The successful Windows GitHub Actions run includes a `PCBuilder-Windows-x64` artifact. Download it, extract the GitHub artifact ZIP and then the application ZIP inside it, and run `PCBuilder.Desktop.exe` on 64-bit Windows. Keep the included `Data` folder alongside the executable. This self-contained package does not require installing .NET; it is unsigned and Windows may show a SmartScreen warning. GitHub Actions artifacts expire, so retain your own backup.
 - **Run from source:** `dotnet run --project PCBuilder.Desktop.csproj` from the repository root. Build with `dotnet build PCBuilder.Desktop.csproj`. Run the cross-platform domain tests with `dotnet run --project Tests/PCBuilder.Tests.csproj` and the Windows WPF smoke test with `dotnet run --project SmokeTests/PCBuilder.SmokeTests.csproj`.
 - **Layers:** `Domain/Models.cs` contains the polymorphic component hierarchy and `PCBuild`; `Services/CompatibilityChecker.cs` implements R-01–R-10; `Services/BudgetBuildService.cs` samples complete compatible combinations; `Services/CatalogService.cs` handles JSON and LINQ; `ViewModels/` manages state and commands; `MainWindow.xaml`, `Views/` and `Themes/` provide WPF presentation.
 - **Persistence:** `Data/hardware_catalog.json` is copied to the output directory. User-created parts are stored at `%LOCALAPPDATA%\PCBuilder\custom_parts.json`; builds are explicitly saved wherever the user chooses. These user files are not automatically backed up to Drive. Build and custom catalog saves use a temporary file and replacement to reduce the risk of a partial write. Invalid component values in saved files are rejected rather than applied. Build JSON contains full component data and optional `CustomPricePKR`. Catalog choices are cloned so per-build overrides do not mutate the seed catalog.
