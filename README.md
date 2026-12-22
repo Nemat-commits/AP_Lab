@@ -1,6 +1,6 @@
 # PC Builder & Hardware Compatibility Checker
 
-For a simple explanation, code walkthrough and 25 short viva questions, see [details.md](details.md). For a presentation walkthrough and viva talking points, see [PRESENTATION.md](PRESENTATION.md). For the test matrix and remaining limitations, see [TEST_REPORT.md](TEST_REPORT.md).
+For a simple explanation, code walkthrough and 25 short viva questions, see [details.md](details.md). For a presentation walkthrough and viva talking points, see [PRESENTATION.md](PRESENTATION.md). The [illustrated interface guide](docs/PCBuilder-interface-and-bindings.pdf) explains each control and project file; the [presentation slides](docs/PCBuilder-presentation.pptx) include the interface and key code. For the test matrix and remaining limitations, see [TEST_REPORT.md](TEST_REPORT.md).
 
 ## 1. The project in plain language
 
