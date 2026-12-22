@@ -19,6 +19,21 @@ jobs:
         run: dotnet run --project Tests/PCBuilder.Tests.csproj --configuration Release
       - name: Publish self-contained Windows x64 app
         run: dotnet publish PCBuilder.Desktop.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true --output publish
+      - name: Check published executable starts with its catalog
+        shell: pwsh
+        run: |
+          if (!(Test-Path "publish/PCBuilder.Desktop.exe") -or !(Test-Path "publish/Data/hardware_catalog.json")) { throw "Executable or catalog is missing" }
+          $app = Start-Process -FilePath (Resolve-Path "publish/PCBuilder.Desktop.exe") -PassThru
+          try {
+            $found = $false
+            for ($i = 0; $i -lt 30; $i++) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+              if ($app.HasExited) { throw "Published app exited unexpectedly" }
+              if ($app.MainWindowTitle -eq "PC Builder & Compatibility Checker") { $found = $true; break }
+            }
+            if (!$found) { throw "Published app window did not appear" }
+          } finally { if (!$app.HasExited) { Stop-Process -Id $app.Id -Force } }
       - name: Package Windows app
         shell: pwsh
         run: Compress-Archive -Path publish/* -DestinationPath PCBuilder-Windows-x64.zip
